@@ -1,0 +1,120 @@
+name : shell commands
+
+on: [push]
+
+jobs:
+  run-shell-commands:
+    runs-on: ubuntu-latest
+    steps:
+      - name: string
+        run: echo "Hello, World! - Tavant Bangalore India "
+
+      - name: multiline script
+        run: |
+          node -v 
+          npm -v 
+          echo "This is a multiline script"
+      
+      - name : python command
+        run : |
+          import platform 
+          print("Python version:", platform.python_version())
+          print("Platform:", platform.system(), platform.release())
+          print("platform processor" , platform.processor())
+        shell : python
+ 
+  run-windows-command :
+    runs-on: windows-latest
+    steps:
+      - name : Director powershell
+        run : Get-Location
+
+      - name : Directort Bash
+        run : pwd
+        shell : bash
+
+      - name: string
+        run: echo "Hello, World! - Tavant India "
+
+      - name: multiline script
+        run: |
+          node -v 
+          npm -v 
+          echo "This is a multiline script"
+      
+      - name : python command
+        run : |
+          import platform 
+          print("Python version:", platform.python_version())
+          print("Platform:", platform.system(), platform.release())
+          print("platform processor" , platform.processor())
+        shell : python
+
+
+
+
+
+
+
+
+name : Action Workflow
+
+on : [push]
+
+jobs :
+  run-github-actions :
+    runs-on : ubuntu-latest
+    steps :
+      - name : Simple Javascript Action
+        id : hello
+        uses : actions/hello-world-javascript-action@v1
+        with :
+          who-to-greet : 'Tavant Bangalore India'
+
+      - name : Get the output time 
+        run : echo "The time is ${{ steps.hello.outputs.time }}"
+
+        
+
+
+
+
+
+
+
+
+
+name : Action Workflow
+
+on : [push]
+
+jobs :
+  run-github-actions :
+    runs-on : ubuntu-latest
+    steps :
+      - name : List Files 
+        run : |
+          pwd
+          ls -a
+          echo $GITHUB_SHA
+          echo $GITHUB_REPOSITORY
+          echo $GITHUB_WORKSPACE
+          echo "${{ github.token}}"
+
+      - name : Checkout
+        uses : actions/checkout@v1
+
+      - name : List files After Checkout
+        run : |
+          pwd
+          ls -a
+
+      - name : Simple Javascript Action
+        id : hello
+        uses : actions/hello-world-javascript-action@v1
+        with :
+          who-to-greet : 'Tavant Bangalore India'
+
+      - name : Get the output time 
+        run : echo "The time is ${{ steps.hello.outputs.time }}"
+
